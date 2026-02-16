@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Software Engineer, New Grad",
+    "company": "Northstar Systems",
+    "location": "Toronto, Ontario",
+    "url": "https://example.com/jobs/northstar-software"
+  },
+  {
+    "title": "Software Developer",
+    "company": "Maple Cloud Labs",
+    "location": "Hamilton, Ontario",
+    "url": "https://example.com/jobs/maplecloud-developer"
+  },
+  {
+    "title": "Software Engineer, Platform",
+    "company": "Lake Ontario Tech",
+    "location": "Toronto, Ontario",
+    "url": "https://example.com/jobs/lakeontario-platform"
+  },
+  {
+    "title": "Data Engineer",
+    "company": "Grand River Analytics",
+    "location": "Kitchener, Ontario",
+    "url": "https://example.com/jobs/grandriver-data"
+  },
+  {
+    "title": "Machine Learning Engineer",
+    "company": "Bayfront AI",
+    "location": "Toronto, Ontario",
+    "url": "https://example.com/jobs/bayfront-ml"
+  },
+  {
+    "title": "Mechanical Engineer",
+    "company": "Lakeview Manufacturing",
+    "location": "Burlington, Ontario",
+    "url": "https://example.com/jobs/lakeview-mechanical"
+  }
+]

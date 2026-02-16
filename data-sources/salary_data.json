@@ -1,0 +1,56 @@
+[
+  {
+    "role": "Software Engineer",
+    "location": "Canada",
+    "median_salary_cad": 105000,
+    "p25_salary_cad": 82000,
+    "p75_salary_cad": 132000,
+    "outlook": "Demand remains strongest in Ontario, British Columbia, and Quebec for full stack, backend, and ML platform roles.",
+    "source": "sample salary dataset"
+  },
+  {
+    "role": "Data Engineer",
+    "location": "Canada",
+    "median_salary_cad": 112000,
+    "p25_salary_cad": 88000,
+    "p75_salary_cad": 140000,
+    "outlook": "Cloud data platform and streaming pipeline skills are the main differentiators for new graduates.",
+    "source": "sample salary dataset"
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "location": "Canada",
+    "median_salary_cad": 120000,
+    "p25_salary_cad": 94000,
+    "p75_salary_cad": 155000,
+    "outlook": "Most postings favor candidates with applied model deployment experience and solid software engineering fundamentals.",
+    "source": "sample salary dataset"
+  },
+  {
+    "role": "Data Scientist",
+    "location": "Canada",
+    "median_salary_cad": 102000,
+    "p25_salary_cad": 79000,
+    "p75_salary_cad": 128000,
+    "outlook": "Analytics and experimentation roles are common entry points for engineering graduates.",
+    "source": "sample salary dataset"
+  },
+  {
+    "role": "Mechanical Engineer",
+    "location": "Canada",
+    "median_salary_cad": 86000,
+    "p25_salary_cad": 68000,
+    "p75_salary_cad": 108000,
+    "outlook": "Manufacturing, robotics, and energy employers recruit heavily through co-op and new graduate programs.",
+    "source": "sample salary dataset"
+  },
+  {
+    "role": "Electrical Engineer",
+    "location": "Canada",
+    "median_salary_cad": 92000,
+    "p25_salary_cad": 72000,
+    "p75_salary_cad": 116000,
+    "outlook": "Power systems, embedded hardware, and semiconductor design offer steady demand.",
+    "source": "sample salary dataset"
+  }
+]
