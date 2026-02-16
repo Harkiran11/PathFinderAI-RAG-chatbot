@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathFinderAI | Agentic Career RAG Demo</title>
+  <style>
+    :root {
+      --navy: #121d2f;
+      --navy-2: #1a2a44;
+      --blue: #2f6fed;
+      --blue-soft: #eaf1ff;
+      --bg: #f4f7fb;
+      --paper: #ffffff;
+      --ink: #18212b;
+      --muted: #64748b;
+      --line: #dbe4ee;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    .banner { background: var(--navy); color: #dce7f8; padding: 10px 22px; font-size: 13px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .banner a { color: #9fc0ff; text-decoration: none; font-weight: 600; }
+    .banner a:hover { text-decoration: underline; }
+    .page { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 42px); }
+    .side { background: linear-gradient(180deg, var(--navy), #0e1726); color: #edf3fb; padding: 26px 20px; }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo { width: 42px; height: 42px; border-radius: 11px; background: var(--blue); display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+    .name { font-size: 19px; font-weight: 800; }
+    .tag { font-size: 12px; color: #a9bad0; }
+    .side-copy { color: #c2d1e4; font-size: 13px; line-height: 1.7; margin: 18px 0 0; }
+    .label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #92a9c6; margin: 22px 0 10px; }
+    .step { display: flex; gap: 10px; align-items: center; margin: 9px 0; font-size: 13px; color: #dce7f5; }
+    .step span { width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,0.08); color: #9fc0ff; display: grid; place-items: center; font-size: 11px; }
+    .metric { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+    .metric strong { display: block; color: #fff; font-size: 17px; }
+    .metric small { color: #a9bad0; font-size: 11px; }
+    .main { max-width: 1080px; padding: 26px 28px 36px; width: 100%; }
+    .top { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .pill { padding: 7px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: #355a9e; font-size: 12px; font-weight: 600; }
+    .prompts { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 14px; }
+    .prompts button { border: 1px solid #d3e0f4; background: var(--paper); color: #26477f; padding: 9px 12px; border-radius: 9px; font: inherit; font-size: 12px; cursor: pointer; }
+    .prompts button:hover { background: var(--blue-soft); border-color: #a9c6f8; }
+    .chat { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-height: 260px; max-height: 40vh; overflow: auto; }
+    .msg { margin-bottom: 16px; }
+    .msg:last-child { margin-bottom: 0; }
+    .role { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px; }
+    .bubble { padding: 12px 15px; border-radius: 11px; line-height: 1.65; font-size: 14px; white-space: pre-wrap; }
+    .assistant .bubble { background: #f7f9fc; border: 1px solid #e7edf4; }
+    .user .bubble { background: var(--blue-soft); border: 1px solid #d6e5ff; }
+    .composer { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px; }
+    .composer input { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 14px; }
+    .composer button { padding: 12px 20px; border-radius: 10px; border: 0; background: var(--blue); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .trace { margin-top: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .trace-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .trace h2 { margin: 0; font-size: 16px; }
+    .intent { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #355a9e; background: var(--blue-soft); padding: 6px 10px; border-radius: 999px; }
+    .trace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fbfcfe; }
+    .card .label { margin: 0 0 8px; color: var(--muted); }
+    .trace-body { color: #33475f; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+    pre.trace-body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; max-height: 150px; overflow: auto; margin: 0; }
+    .note { margin-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .note a { color: #2f6fed; }
+    @media (max-width: 820px) { .page { grid-template-columns: 1fr; } .trace-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>Interactive browser demo using responses recorded from the local LangGraph and FastAPI service.</span>
+    <a href="https://github.com/Harkiran11/PathFinderAI-RAG-chatbot">View source and evaluation</a>
+  </div>
+  <div class="page">
+    <aside class="side">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div><div class="name">PathFinderAI</div><div class="tag">Career RAG assistant</div></div>
+      </div>
+      <p class="side-copy">Grounded answers for engineering career planning using McMaster documents, salary data, and job search tools.</p>
+      <div class="label">Agent workflow</div>
+      <div class="step"><span>1</span>Retrieve relevant context</div>
+      <div class="step"><span>2</span>Route to salary or jobs tool</div>
+      <div class="step"><span>3</span>Compose grounded answer</div>
+      <div class="step"><span>4</span>Return citations and trace</div>
+      <div class="label">Measured on 20 labeled queries</div>
+      <div class="metric"><strong>100% relevance@3</strong><small>20 of 20 top-3 hits relevant</small></div>
+      <div class="metric"><strong>5.4 ms mean</strong><small>5.6 ms p95 retrieval latency</small></div>
+      <div class="metric"><strong>129 chunks</strong><small>Sentence-chunked career PDF index</small></div>
+    </aside>
+    <main class="main">
+      <div class="top">
+        <div><h1>Career planning chat</h1><p class="sub">Select a sample question or type one of the prompts below to inspect the agent trace.</p></div>
+        <span class="pill">langgraph state workflow</span>
+      </div>
+      <div class="prompts" id="prompts"></div>
+      <section class="chat" id="chat"></section>
+      <form class="composer" id="form">
+        <input id="input" type="text" placeholder="Ask one of the sample questions above..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <section class="trace">
+        <div class="trace-head"><h2>Agent trace</h2><span class="intent" id="intent">intent: none</span></div>
+        <div class="trace-grid">
+          <div class="card"><div class="label">Sources</div><div class="trace-body" id="sources">No query yet.</div></div>
+          <div class="card"><div class="label">Tool result</div><pre class="trace-body" id="tool">No tool call yet.</pre></div>
+        </div>
+      </section>
+      <p class="note">This static demo reproduces exact answers and traces from the Python service. To run live retrieval, ingestion, and the Adzuna API locally, follow the setup in the <a href="https://github.com/Harkiran11/PathFinderAI-RAG-chatbot#run-locally">README</a>.</p>
+    </main>
+  </div>
+  <script>
+    const recorded = {
+      "What is the salary range for a data engineer in Canada?": {
+        intent: "salary",
+        answer: "Median pay for Data Engineer in Canada is about $112,000 CAD.\nTypical range is $88,000 to $140,000 CAD.\nCloud data platform and streaming pipeline skills are the main differentiators for new graduates.\nProgram context: The reason employers will ask this question is to determine if their budget matches the candidate’s expectations.\nSources: McMaster Data.pdf, sample salary dataset",
+        citations: ["McMaster Data.pdf", "sample salary dataset"],
+        tool_result: {"found": true, "role": "Data Engineer", "location": "Canada", "median_salary_cad": 112000, "p25_salary_cad": 88000, "p75_salary_cad": 140000, "sources": ["sample salary dataset"]}
+      },
+      "Find software engineer jobs in Ontario.": {
+        intent: "jobs",
+        answer: "Matching postings from sample jobs dataset:\n- Software Engineer, New Grad at Northstar Systems (Toronto, Ontario)\n- Software Engineer, Platform at Lake Ontario Tech (Toronto, Ontario)\nProgram context: Review the full job description so you know what skills, experiences or qualifications to highlight in your application.\nSources: McMaster Data.pdf, sample jobs dataset",
+        citations: ["McMaster Data.pdf", "sample jobs dataset"],
+        tool_result: {"count": 2, "jobs": [{"title": "Software Engineer, New Grad", "company": "Northstar Systems", "location": "Toronto, Ontario"}, {"title": "Software Engineer, Platform", "company": "Lake Ontario Tech", "location": "Toronto, Ontario"}], "source": "sample jobs dataset"}
+      },
+      "Where can I get resume critiques at McMaster?": {
+        intent: "program",
+        answer: "Based on the indexed career material:\nGet objective feedback One of the keys to writing an effective resume or cover letter is to get a second opinion and check that everything reads smoothly and makes sense to others.\nSources: McMaster Data.pdf",
+        citations: ["McMaster Data.pdf"],
+        tool_result: {}
+      },
+      "What skills does McMaster recommend for software engineering students?": {
+        intent: "program",
+        answer: "Based on the indexed career material:\nFor example, social services may emphasize interpersonal skills or ethics, whereas engineering may focus more on project management and problem solving.\nSources: McMaster Data.pdf",
+        citations: ["McMaster Data.pdf"],
+        tool_result: {}
+      }
+    };
+
+    const chat = document.getElementById('chat');
+    const form = document.getElementById('form');
+    const input = document.getElementById('input');
+
+    function addMessage(role, text) {
+      const wrap = document.createElement('div');
+      wrap.className = 'msg ' + role;
+      const label = document.createElement('div');
+      label.className = 'role';
+      label.textContent = role === 'user' ? 'You' : 'PathFinderAI';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      wrap.append(label, bubble);
+      chat.appendChild(wrap);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function ask(question) {
+      const q = question.trim();
+      if (!q) return;
+      addMessage('user', q);
+      const hit = recorded[q];
+      if (!hit) {
+        addMessage('assistant', 'This browser demo includes the recorded responses listed above. Run the local FastAPI service to ask arbitrary questions against the full index.');
+        document.getElementById('intent').textContent = 'intent: unknown';
+        document.getElementById('sources').textContent = 'No indexed source for this demo query.';
+        document.getElementById('tool').textContent = 'No tool call.';
+        return;
+      }
+      addMessage('assistant', hit.answer);
+      document.getElementById('intent').textContent = 'intent: ' + hit.intent;
+      document.getElementById('sources').textContent = hit.citations.join('\n');
+      document.getElementById('tool').textContent = Object.keys(hit.tool_result).length ? JSON.stringify(hit.tool_result, null, 2) : 'No tool call for this query.';
+    }
+
+    Object.keys(recorded).forEach(q => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = q;
+      btn.addEventListener('click', () => ask(q));
+      document.getElementById('prompts').appendChild(btn);
+    });
+    form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
+    addMessage('assistant', 'Ask a career question using one of the sample prompts. Every reply includes its sources and the agent trace.');
+  </script>
+</body>
+</html>
