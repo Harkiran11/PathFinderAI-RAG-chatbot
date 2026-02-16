@@ -2,7 +2,18 @@
 
 An agentic career assistant for McMaster engineering students. It answers questions from university career documents, salary datasets, and live job APIs, then returns the answer with citations and the agent trace that produced it.
 
-![PathFinderAI chat](docs/demo.jpg)
+**[Live interactive demo](https://harkiran11.github.io/PathFinderAI-RAG-chatbot/)** | [Full Python service setup](#run-locally)
+
+The hosted demo replays recorded answers and agent traces from this service. Run the Python app locally for live retrieval over the indexed PDF and optional Adzuna API calls.
+
+![PathFinderAI salary answer and trace](docs/demo.jpg)
+
+<details>
+<summary>Job search answer and trace (click to view)</summary>
+
+![PathFinderAI jobs answer](docs/demo-jobs.jpg)
+
+</details>
 
 ## What It Does
 
