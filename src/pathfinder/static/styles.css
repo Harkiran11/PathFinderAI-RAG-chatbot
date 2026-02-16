@@ -1,0 +1,50 @@
+:root {
+  --bg: #f4f7fb;
+  --side: #162235;
+  --side-2: #1d2d44;
+  --paper: #ffffff;
+  --ink: #18212b;
+  --muted: #66778a;
+  --line: #dbe4ee;
+  --accent: #2f6fed;
+  --accent-soft: #eaf1ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Manrope", sans-serif; color: var(--ink); background: var(--bg); }
+.page { min-height: 100vh; display: grid; grid-template-columns: 290px 1fr; }
+.side { background: linear-gradient(180deg, var(--side), #111b2a); color: #edf3fb; padding: 28px 22px; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.logo { width: 42px; height: 42px; border-radius: 12px; background: #2f6fed; display: grid; place-items: center; font-weight: 800; }
+.name { font-size: 20px; font-weight: 800; }
+.tag { font-size: 13px; color: #b9c7da; }
+.side-copy { margin: 20px 0; color: #c5d3e3; line-height: 1.7; font-size: 14px; }
+.side-block { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1); }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #9fb1c8; margin-bottom: 12px; font-family: "IBM Plex Mono", monospace; }
+.step { display: flex; gap: 10px; align-items: center; margin: 10px 0; color: #dbe6f4; font-size: 14px; }
+.step span { width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,0.08); display: grid; place-items: center; font-size: 12px; color: #9fc0ff; }
+.prompt { width: 100%; text-align: left; margin: 8px 0; padding: 10px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #e7effa; border-radius: 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.prompt:hover { background: rgba(255,255,255,0.09); }
+.main { padding: 28px; max-width: 1120px; }
+.top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+.top p { margin: 6px 0 0; color: var(--muted); }
+.status { padding: 8px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); }
+.chat { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-height: 220px; max-height: 30vh; overflow: auto; }
+.msg { margin-bottom: 18px; }
+.role { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.bubble { padding: 14px 16px; border-radius: 12px; line-height: 1.7; font-size: 15px; white-space: pre-wrap; }
+.assistant .bubble { background: #f7f9fc; border: 1px solid #e7edf4; }
+.user .bubble { background: var(--accent-soft); border: 1px solid #d6e5ff; }
+.composer { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 16px; }
+.composer input { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); font: inherit; font-size: 15px; background: var(--paper); }
+.composer button { padding: 14px 20px; border-radius: 12px; border: 0; background: var(--accent); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.composer button:disabled { opacity: 0.6; cursor: wait; }
+.trace { margin-top: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.trace-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 10px; }
+.trace h2 { margin: 0; font-size: 17px; }
+.intent { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: #355a9e; background: var(--accent-soft); padding: 6px 10px; border-radius: 999px; }
+.trace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.trace-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #fbfcfe; }
+.trace-body { color: #33475f; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.mono { font-family: "IBM Plex Mono", monospace; font-size: 11px; margin: 0; max-height: 150px; overflow: auto; }
+@media (max-width: 760px) { .page { grid-template-columns: 1fr; } .trace-grid { grid-template-columns: 1fr; } .main { padding: 20px; } }

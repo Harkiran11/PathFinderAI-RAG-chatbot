@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathFinderAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=5">
+</head>
+<body>
+  <div class="page">
+    <aside class="side">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <div class="name">PathFinderAI</div>
+          <div class="tag">Career RAG assistant</div>
+        </div>
+      </div>
+      <p class="side-copy">Grounded answers for engineering career planning using program documents, salary data, and job search tools.</p>
+      <div class="side-block">
+        <div class="label">Agent workflow</div>
+        <div class="step"><span>1</span>Retrieve relevant context</div>
+        <div class="step"><span>2</span>Route to salary or jobs tool</div>
+        <div class="step"><span>3</span>Compose grounded answer</div>
+        <div class="step"><span>4</span>Return citations and trace</div>
+      </div>
+      <div class="side-block">
+        <div class="label">Try asking</div>
+        <button class="prompt" data-q="What skills does McMaster recommend for software engineering students?">McMaster software skills</button>
+        <button class="prompt" data-q="What is the salary range for a data engineer in Canada?">Data engineer salary</button>
+        <button class="prompt" data-q="Find software engineer jobs in Ontario.">Software jobs in Ontario</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <div>
+          <h1>Career planning chat</h1>
+          <p>Answers are grounded in indexed sources and tool results.</p>
+        </div>
+        <div class="status" id="status">Checking index...</div>
+      </header>
+      <section class="chat" id="chat">
+        <div class="msg assistant">
+          <div class="role">PathFinderAI</div>
+          <div class="bubble">Ask about McMaster career resources, salary ranges, or job postings. I will show the sources and agent trace used for the answer.</div>
+        </div>
+      </section>
+      <form class="composer" id="form">
+        <input id="input" type="text" placeholder="Ask a career question..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <section class="trace">
+        <div class="trace-head">
+          <h2>Agent trace</h2>
+          <span id="intent" class="intent">intent: none</span>
+        </div>
+        <div class="trace-grid">
+          <div class="trace-card">
+            <div class="label">Sources</div>
+            <div id="sources" class="trace-body">No query yet.</div>
+          </div>
+          <div class="trace-card">
+            <div class="label">Tool result</div>
+            <pre id="tool" class="trace-body mono">No tool call yet.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
