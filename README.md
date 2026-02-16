@@ -85,7 +85,7 @@ pytest -q
 python scripts/eval_retrieval.py
 ```
 
-On the bundled 129-chunk index, the labeled 20-query evaluation set gives 100% relevance@3 (20/20) with a mean retrieval latency of 5.5 ms and p95 of 5.7 ms. This exceeds the 95% relevance and sub-second latency targets. The local sparse embedding path runs with no API key. Setting `OPENAI_API_KEY` enables hosted model integration if desired.
+On the bundled 129-chunk index, the labeled 20-query evaluation set gives 100% relevance@3 (20/20) with a mean retrieval latency of ~5.4 ms and p95 of ~5.6 ms. This exceeds the 95% relevance and sub-second latency targets. The local sparse embedding path runs with no API key. Setting `OPENAI_API_KEY` enables hosted model integration if desired.
 
 ## Architecture Notes
 
